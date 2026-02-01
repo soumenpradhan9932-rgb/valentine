@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  font-family: Arial, sans-serif;
+  overflow:hidden;
+}
+
+.box{
+  background:white;
+  padding:30px 35px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  z-index:2;
+}
+
+h1{
+  font-size:26px;
+  margin-bottom:25px;
+}
+
+/* 💖 GLOW + HEARTBEAT NAME */
+.name{
+  color:#e91e63;
+  font-weight:bold;
+  animation: heartbeat 1.5s infinite, glow 2s infinite alternate;
+}
+
+@keyframes heartbeat{
+  0%{ transform:scale(1);}
+  25%{ transform:scale(1.1);}
+  40%{ transform:scale(1);}
+  60%{ transform:scale(1.15);}
+  100%{ transform:scale(1);}
+}
+
+@keyframes glow{
+  from{
+    text-shadow:0 0 5px #ff4d6d, 0 0 10px #ff4d6d;
+  }
+  to{
+    text-shadow:0 0 15px #ff4d6d, 0 0 30px #ff85a2;
+  }
+}
+
+button{
+  padding:12px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  margin:12px;
+  cursor:pointer;
+}
+
+#yes{ background:#4CAF50; color:white; }
+#no{
+  background:#f44336;
+  color:white;
+  position:absolute;
+}
+
+/* ❤️ floating hearts */
+.heart{
+  position:fixed;
+  bottom:-10px;
+  font-size:24px;
+  animation:float 5s linear infinite;
+}
+@keyframes float{
+  from{ transform:translateY(0); opacity:1;}
+  to{ transform:translateY(-100vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>
+    <span class="name">Pratiksha</span>, <br>
+    will you be my Valentine? 💖
+  </h1>
+
+  <button id="yes">Yes ❤️</button>
+  <button id="no">No 💔</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+/* NO bhaagta rahe */
+function moveNo(){
+  const x = Math.random()*(window.innerWidth-100);
+  const y = Math.random()*(window.innerHeight-60);
+  noBtn.style.left = x+"px";
+  noBtn.style.top = y+"px";
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+/* YES click effect */
+yesBtn.onclick = () => {
+  document.body.innerHTML = `
+  <div style="text-align:center;color:white;">
+    <h1 style="font-size:44px;animation:heartbeat 1.5s infinite;">
+      💘 Yayyy Pratiksha 💘
+    </h1>
+    <p style="font-size:22px;">
+      You just made my Valentine special ❤️
+    </p>
+  </div>`;
+  hearts();
+};
+
+/* ❤️ hearts */
+function hearts(){
+  setInterval(()=>{
+    const h = document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
